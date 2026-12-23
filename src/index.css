@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #16293A;
+  --color-accent: #E56431;
+  --color-accent-hover: #CF5525;
+  --color-secondary: #E0A92F;
+  --color-info: #11668B;
+  --color-wood: #8A5A3B;
+  --color-cream: #F7F1E7;
+  --color-sand: #EFE6D8;
+  --color-body: #1D2122;
+  --color-muted: #565C5F;
+}
+
+@layer base {
+  :root {
+    --bg-canvas: #F7F1E7;
+    --bg-sand: #EFE6D8;
+    --bg-ink: #16293A;
+    --bg-info: #11668B;
+    --bg-wood: #8A5A3B;
+    --accent-primary: #E56431;
+    --accent-primary-hover: #CF5525;
+    --accent-secondary: #E0A92F;
+    --ink-primary: #1D2122;
+    --ink-muted: #565C5F;
+    --hairline: rgba(29, 33, 34, 0.12);
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #F7F1E7;
+    color: #1D2122;
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #E56431;
+    outline-offset: 2px;
+  }
+}
+
+.font-serif-italic {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Custom hairline scrollbars for clean editorial look */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F1E7;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(22, 41, 58, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(22, 41, 58, 0.42);
+}
+
+@media (max-width: 767px) {
+  .hero-card {
+    min-height: auto;
+    justify-content: flex-start;
+    background-color: #16293A;
+  }
+
+  .hero-media-wrap {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 255px;
+    flex-shrink: 0;
+    border-radius: 22px 22px 0 0;
+    overflow: hidden;
+  }
+
+  .hero-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% 18%;
+  }
+
+  .hero-scrim {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 84px;
+    background: linear-gradient(180deg, rgba(22, 41, 58, 0) 0%, #16293A 100%) !important;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    margin-top: 0;
+    background-color: #16293A;
+    padding: 12px 20px 26px;
+  }
+
+  .hero-headline {
+    font-size: clamp(2rem, 8.8vw, 2.55rem);
+    line-height: 1.1;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .hero-actions > * {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hero-status-card {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-media-wrap {
+    height: 230px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
