@@ -97,7 +97,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#F7F1E7] text-[#1D2122]">
+      <div className="relative min-h-screen bg-[#F7F1E7] text-[#1D2122] overflow-x-clip">
         <AnimatePresence mode="sync" initial={false}>
           <motion.div
             key={state.key}

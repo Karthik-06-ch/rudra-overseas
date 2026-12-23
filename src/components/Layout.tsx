@@ -10,7 +10,7 @@ interface NavbarProps {
 }
 
 export const LogoMark: React.FC<{ dark?: boolean }> = ({ dark = false }) => (
-  <span className="inline-flex items-center gap-2.5 select-none">
+  <span className="inline-flex items-center gap-1.5 sm:gap-2.5 select-none min-w-0">
     <img
       src={dark ? '/images/logo-white.png' : '/images/logo-color.png'}
       alt="Rudra Overseas Consultant logo"
@@ -18,16 +18,16 @@ export const LogoMark: React.FC<{ dark?: boolean }> = ({ dark = false }) => (
         dark ? '' : 'mix-blend-multiply'
       }`}
     />
-    <span className="flex flex-col text-left leading-none">
+    <span className="flex flex-col text-left leading-none min-w-0">
       <span
-        className={`text-[16px] sm:text-[17px] font-semibold tracking-[-0.025em] whitespace-nowrap ${
+        className={`text-[13.5px] sm:text-[17px] font-semibold tracking-[-0.025em] whitespace-nowrap ${
           dark ? 'text-[#F7F1E7]' : 'text-[#16293A]'
         }`}
       >
         {BUSINESS.shortName}
       </span>
       <span
-        className={`mt-1 text-[9.5px] font-semibold uppercase tracking-[0.2em] whitespace-nowrap ${
+        className={`mt-1 text-[8.5px] sm:text-[9.5px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] whitespace-nowrap ${
           dark ? 'text-[#F7F1E7]/85' : 'text-[#E56431]'
         }`}
       >
@@ -48,11 +48,11 @@ export const Navbar: React.FC<NavbarProps> = ({ activeRoute, onNavigate }) => {
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#F7F1E7]/95 backdrop-blur-md border-b border-[#16293A]/[0.08]">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-[68px] flex items-center justify-between gap-2">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-8 h-[68px] flex items-center justify-between gap-1.5 sm:gap-2">
         <button
           type="button"
           onClick={() => onNavigate('home')}
-          className="cursor-pointer focus:outline-none shrink-0"
+          className="cursor-pointer focus:outline-none min-w-0 shrink"
           aria-label="Rudra Overseas Consultant Home"
         >
           <LogoMark />
@@ -78,16 +78,16 @@ export const Navbar: React.FC<NavbarProps> = ({ activeRoute, onNavigate }) => {
           })}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <a
             href={BUSINESS.directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
             title="Get directions to Karelibaug, Vadodara office"
             aria-label="Get directions to Rudra Overseas Consultant in Google Maps"
-            className="w-9 h-9 rounded-full border border-[#16293A]/15 bg-white/80 hover:bg-white flex items-center justify-center text-[#16293A] transition-colors duration-150"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#16293A]/15 bg-white/80 hover:bg-white flex items-center justify-center text-[#16293A] transition-colors duration-150"
           >
-            <MapPin className="w-4 h-4" />
+            <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </a>
           <div className="hidden lg:block">
             <ActionPill
@@ -109,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeRoute, onNavigate }) => {
             <ActionPill
               label="Consult"
               variant="accent"
-              size="sm"
+              size="xs"
               onClick={() => onNavigate('contact')}
             />
           </div>
@@ -117,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeRoute, onNavigate }) => {
       </div>
 
       {/* Mobile quick nav */}
-      <div className="flex md:hidden items-center justify-center gap-5 px-4 pb-2.5 overflow-x-auto">
+      <div className="flex md:hidden items-center justify-between gap-2 px-3 pb-2.5">
         {navItems.map((item) => {
           const isActive = item.match.includes(activeRoute);
           return (

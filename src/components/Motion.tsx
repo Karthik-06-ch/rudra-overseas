@@ -176,7 +176,7 @@ interface ActionPillProps {
   href?: string;
   target?: string;
   variant?: 'ink' | 'accent' | 'light' | 'glass';
-  size?: 'sm' | 'md';
+  size?: 'xs' | 'sm' | 'md';
   className?: string;
   type?: 'button' | 'submit';
 }
@@ -211,10 +211,12 @@ export const ActionPill: React.FC<ActionPillProps> = ({
   }[variant];
 
   const padding =
-    size === 'sm'
-      ? 'pl-4 pr-1.5 py-1.5 text-[13px] gap-2.5'
-      : 'pl-5 pr-1.5 py-1.5 text-[14px] gap-3';
-  const badgeSize = size === 'sm' ? 'w-7 h-7' : 'w-8 h-8';
+    size === 'xs'
+      ? 'pl-3 pr-1 py-1 text-[12px] gap-1.5'
+      : size === 'sm'
+        ? 'pl-4 pr-1.5 py-1.5 text-[13px] gap-2.5'
+        : 'pl-5 pr-1.5 py-1.5 text-[14px] gap-3';
+  const badgeSize = size === 'xs' ? 'w-6 h-6' : size === 'sm' ? 'w-7 h-7' : 'w-8 h-8';
 
   const content = (
     <>
